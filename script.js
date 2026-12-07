@@ -8,12 +8,19 @@ function getCompChoice() {
     } else {
         str = "scissors"
     }
+    console.log(str);
     
     return str
 }
 
-console.log(getCompChoice());
+// console.log(getCompChoice());
 
-function getHumanCHoice() {
-    let humanChoice = prompt("Enter your choice")
+function getHumanChoice() {
+    let humanChoice = prompt("Enter your choice").toLowerCase()
+    console.log(humanChoice)
+    return humanChoice
 }
+
+getCompChoice()
+getHumanChoice()
+
