@@ -1,0 +1,10 @@
+* {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    box-sizing: border-box;
+}
+
+#main-div {
+    text-align: center;
+    margin: 50px auto;
+}
+
