@@ -10,20 +10,12 @@ function getCompChoice() {
   } else {
     str = "scissors";
   }
-  //   console.log(str);
   return str;
 }
 
-// console.log(getCompChoice());
-
 function getHumanChoice() {
-  let humanChoice = prompt("Enter your choice").toLowerCase();
-  console.log(humanChoice);
   return humanChoice;
 }
-
-// getCompChoice();
-// getHumanChoice();
 
 let compScore = 0;
 let humanScore = 0;
@@ -34,7 +26,6 @@ function playRound(getCompChoice, getHumanChoice) {
     console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
   } else {
     if (getCompChoice == "stone" && getHumanChoice == "paper") {
-      // alert("Human Win");
       humanScore++;
       console.log("Human Win");
       console.log(
@@ -42,7 +33,6 @@ function playRound(getCompChoice, getHumanChoice) {
       );
       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
     } else if (getCompChoice == "paper" && getHumanChoice == "scissors") {
-      // alert("Human Win");
       humanScore++;
       console.log("Human Win");
       console.log(
@@ -50,7 +40,6 @@ function playRound(getCompChoice, getHumanChoice) {
       );
       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
     } else if (getCompChoice == "scissors" && getHumanChoice == "stone") {
-      // alert("Human Win");
       humanScore++;
       console.log("Human Win");
       console.log(
@@ -58,7 +47,6 @@ function playRound(getCompChoice, getHumanChoice) {
       );
       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
     } else {
-      // alert("Human Win");
       compScore++;
       console.log("Computer Win");
       console.log(
