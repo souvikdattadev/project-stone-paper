@@ -9,9 +9,55 @@
     <div id="main-div">
       <h1>Play Stone-Paper-Scissors</h1>
       <p>Select your choice</p>
-      <img src="./images/stone.png" alt="stone" />
-      <img src="./images/paper.png" alt="paper" />
-      <img src="./images/scissors.png" alt="scissors" />
+      <div class="selection-div">
+        <div class="stone-container">
+          <img
+            src="./images/stone.png"
+            alt="stone"
+            height="500px"
+            width="500px"
+          />
+          <p>Stone</p>
+        </div>
+        <div class="paper-container">
+          <img
+            src="./images/paper.png"
+            alt="paper"
+            height="500px"
+            width="500px"
+          />
+          <p>Paper</p>
+        </div>
+        <div class="scissors-container">
+          <img
+            src="./images/scissors.png"
+            alt="scissors"
+            height="500px"
+            width="500px"
+          />
+          <p>Scissors</p>
+        </div>
+      </div>
+      <div class="output-container">
+        <div class="human-container">
+          <p id="your-choice">Your Choice</p>
+          <p id="your-output"></p>
+        </div>
+        <div class="comp-container">
+          <p id="comp-choice">Computer's Choice</p>
+          <p id="comp-output"></p>
+        </div>
+        <p id="play-round-msg"></p>
+      </div>
+      <div id="score-board">
+        <h3>Score Board</h3>
+        <div id="score-output">
+          <p id="your-score">Your Score</p>
+          <p id="comp-score">Computer's Score</p>
+        </div>
+      </div>
+      <p id="win-lose"></p>
+      <button id="new-game-btn">New Game</button>
     </div>
 
     <script src="script.js"></script>
