@@ -8,3 +8,13 @@
     margin: 50px auto;
 }
 
+/* .selection-div {
+    display: flex;
+    align-items: center;
+} */
+
+.selection-div, img {
+    width: 100px;
+    height: auto;
+}
+
