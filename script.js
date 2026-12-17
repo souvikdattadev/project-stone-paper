@@ -104,9 +104,9 @@ newGameBtn.addEventListener("click", () => {
   compScore.textContent = 0;
   yourScore.textContent = 0;
   isGameOver = false;
+  winLose.classList.remove("bold");
+  winLose.classList.add("green");
   choices.forEach((choice) => {
-  choice.classList.remove("gameOver");
-    winLose.classList.remove("bold");
-    winLose.classList.add("green");
+    choice.classList.remove("gameOver");
   });
 });
