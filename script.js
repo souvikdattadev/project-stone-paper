@@ -1,69 +1,78 @@
-let totalRound = 1;
+// DOM selections
+const choices = document.querySelectorAll(".selection-div img");
 
-function getCompChoice() {
-  let choice = parseInt(Math.random() * 3);
-  let str;
-  if (choice === 0) {
-    str = "stone";
-  } else if (choice === 1) {
-    str = "paper";
-  } else {
-    str = "scissors";
-  }
-  return str;
-}
-
-function getHumanChoice() {
-  return humanChoice;
-}
-
+// declare variables
+let humanChoice = "";
+let compChoice = "";
 let compScore = 0;
 let humanScore = 0;
 
-function playRound(getCompChoice, getHumanChoice) {
-  if (getCompChoice == getHumanChoice) {
-    console.log(`DRAW! both selected ${getCompChoice}`);
-    console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
+choices.forEach((choice) => {
+  choice.addEventListener("click", (e) => {
+    humanChoice = e.target.alt;
+    // console.log(e.target.alt);
+    // console.log(humanChoice);
+    getCompChoice();
+  });
+});
+
+function getCompChoice() {
+  let compSelection = parseInt(Math.random() * 3);
+  if (compSelection === 0) {
+    compChoice = "stone";
+  } else if (compSelection === 1) {
+    compChoice = "paper";
   } else {
-    if (getCompChoice == "stone" && getHumanChoice == "paper") {
-      humanScore++;
-      console.log("Human Win");
-      console.log(
-        `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-      );
-      console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-    } else if (getCompChoice == "paper" && getHumanChoice == "scissors") {
-      humanScore++;
-      console.log("Human Win");
-      console.log(
-        `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-      );
-      console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-    } else if (getCompChoice == "scissors" && getHumanChoice == "stone") {
-      humanScore++;
-      console.log("Human Win");
-      console.log(
-        `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-      );
-      console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-    } else {
-      compScore++;
-      console.log("Computer Win");
-      console.log(
-        `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-      );
-      console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-    }
+    compChoice = "scissors";
   }
-  console.log(`Round No- ${totalRound -1}`);
-  playGame();
+  // console.log("comp:-" ,compChoice);
+  return compChoice;
 }
 
-function playGame() {
-  if (totalRound <= 5) {
-    totalRound++;
-    playRound(getCompChoice(), getHumanChoice());
-  }
-}
+// function playRound(getCompChoice, getHumanChoice) {
+//   if (getCompChoice == getHumanChoice) {
+//     console.log(`DRAW! both selected ${getCompChoice}`);
+//     console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
+//   } else {
+//     if (getCompChoice == "stone" && getHumanChoice == "paper") {
+//       humanScore++;
+//       console.log("Human Win");
+//       console.log(
+//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
+//       );
+//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
+//     } else if (getCompChoice == "paper" && getHumanChoice == "scissors") {
+//       humanScore++;
+//       console.log("Human Win");
+//       console.log(
+//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
+//       );
+//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
+//     } else if (getCompChoice == "scissors" && getHumanChoice == "stone") {
+//       humanScore++;
+//       console.log("Human Win");
+//       console.log(
+//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
+//       );
+//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
+//     } else {
+//       compScore++;
+//       console.log("Computer Win");
+//       console.log(
+//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
+//       );
+//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
+//     }
+//   }
+//   console.log(`Round No- ${totalRound -1}`);
+//   playGame();
+// }
 
-playGame();
+// function playGame() {
+//   if (totalRound <= 5) {
+//     totalRound++;
+//     playRound(getCompChoice(), getHumanChoice());
+//   }
+// }
+
+// playGame();
