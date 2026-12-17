@@ -1,20 +1,65 @@
 * {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     box-sizing: border-box;
+    color: #2e2e2e;
 }
 
 #main-div {
     text-align: center;
-    margin: 50px auto;
+    margin: 40px auto;
 }
 
-/* .selection-div {
+h1{
+    padding-bottom: 20px;
+}
+
+h1, h3 {
+    color: #0b4ddb;
+}
+
+.selection-div {
     display: flex;
     align-items: center;
-} */
-
-.selection-div, img {
-    width: 100px;
-    height: auto;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 40px;
+    margin-bottom: 6px;
 }
 
+.selection-div img {
+    width: 120px;
+    height: auto;
+    border-radius: 50%;
+    border: 6px solid #0b4ddb;
+}
+
+.choice-container{
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+}
+
+#score-board{
+    max-width: 450px;
+    border: 2px solid red;
+    border-radius: 10px;
+    margin: 0 auto;
+    padding: 16px 6px;
+}
+
+#score-output {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+}
+
+#new-game-btn{
+    padding: 10px 30px;
+    background-color: #0747d2;
+    color: #ececec;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    box-shadow: #2e2e2e;
+}
