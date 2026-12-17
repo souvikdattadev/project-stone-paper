@@ -74,10 +74,12 @@ function displayScore(totalCompScore, totalHumanScore) {
 function getWinner() {
   if (totalCompScore === 5) {
     winLose.textContent = "Computer Won the match";
+    winLose.classList.remove("green");
     winLose.classList.add("bold");
   }
   if (totalHumanScore === 5) {
     winLose.textContent = "Congratulation!! You Won the match";
+    winLose.classList.remove("green");
     winLose.classList.add("bold");
   }
   if (totalCompScore === 5 || totalHumanScore === 5) {
@@ -104,5 +106,7 @@ newGameBtn.addEventListener("click", () => {
   isGameOver = false;
   choices.forEach((choice) => {
   choice.classList.remove("gameOver");
+    winLose.classList.remove("bold");
+    winLose.classList.add("green");
   });
 });
