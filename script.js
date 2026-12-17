@@ -1,18 +1,28 @@
 // DOM selections
 const choices = document.querySelectorAll(".selection-div img");
+const yourChoiceOutput = document.querySelector("#your-choice-output");
+const compChoiceOutput = document.querySelector("#comp-choice-output");
+const winLose = document.querySelector("#win-lose");
+const yourScore = document.querySelector("#your-score > span");
+const compScore = document.querySelector("#comp-score > span");
+const newGameBtn = document.querySelector("#new-game-btn");
 
 // declare variables
 let humanChoice = "";
 let compChoice = "";
-let compScore = 0;
-let humanScore = 0;
+let totalCompScore = 0;
+let totalHumanScore = 0;
+let isGameOver = false;
 
 choices.forEach((choice) => {
   choice.addEventListener("click", (e) => {
+    if (isGameOver) return;
     humanChoice = e.target.alt;
-    // console.log(e.target.alt);
-    // console.log(humanChoice);
+    yourChoiceOutput.textContent =
+      humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1);
     getCompChoice();
+    playRound(compChoice, humanChoice);
+    getWinner();
   });
 });
 
@@ -20,59 +30,79 @@ function getCompChoice() {
   let compSelection = parseInt(Math.random() * 3);
   if (compSelection === 0) {
     compChoice = "stone";
+    compChoiceOutput.textContent = "Stone";
   } else if (compSelection === 1) {
     compChoice = "paper";
+    compChoiceOutput.textContent = "Paper";
   } else {
     compChoice = "scissors";
+    compChoiceOutput.textContent = "Scissors";
   }
-  // console.log("comp:-" ,compChoice);
   return compChoice;
 }
 
-// function playRound(getCompChoice, getHumanChoice) {
-//   if (getCompChoice == getHumanChoice) {
-//     console.log(`DRAW! both selected ${getCompChoice}`);
-//     console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-//   } else {
-//     if (getCompChoice == "stone" && getHumanChoice == "paper") {
-//       humanScore++;
-//       console.log("Human Win");
-//       console.log(
-//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-//       );
-//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-//     } else if (getCompChoice == "paper" && getHumanChoice == "scissors") {
-//       humanScore++;
-//       console.log("Human Win");
-//       console.log(
-//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-//       );
-//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-//     } else if (getCompChoice == "scissors" && getHumanChoice == "stone") {
-//       humanScore++;
-//       console.log("Human Win");
-//       console.log(
-//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-//       );
-//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-//     } else {
-//       compScore++;
-//       console.log("Computer Win");
-//       console.log(
-//         `Human Choose:- ${getHumanChoice} AND Computer Choose- ${getCompChoice}`,
-//       );
-//       console.log(`Score:- Human- ${humanScore} AND Computer- ${compScore}`);
-//     }
-//   }
-//   console.log(`Round No- ${totalRound -1}`);
-//   playGame();
-// }
+function playRound(compChoice, humanChoice) {
+  if (compChoice === humanChoice) {
+    winLose.textContent = `DRAW!! Both selected ${compChoice}`;
+  } else {
+    if (compChoice === "stone" && humanChoice === "paper") {
+      winLose.textContent = `You Win! Paper beats Stone`;
+      totalHumanScore++;
+    } else if (compChoice === "paper" && humanChoice === "scissors") {
+      winLose.textContent = `You Win! Scissors beat Paper`;
+      totalHumanScore++;
+    } else if (compChoice === "scissors" && humanChoice === "stone") {
+      winLose.textContent = `You Win! Stone beats Scissors`;
+      totalHumanScore++;
+    } else {
+      if (compChoice === "scissors") {
+        winLose.textContent = `Computer Win! ${compChoice} beat ${humanChoice}`;
+      } else {
+        winLose.textContent = `Computer Win! ${compChoice} beats ${humanChoice}`;
+      }
+      totalCompScore++;
+    }
+  }
+  displayScore(totalCompScore, totalHumanScore);
+}
 
-// function playGame() {
-//   if (totalRound <= 5) {
-//     totalRound++;
-//     playRound(getCompChoice(), getHumanChoice());
-//   }
-// }
+function displayScore(totalCompScore, totalHumanScore) {
+  compScore.textContent = totalCompScore;
+  yourScore.textContent = totalHumanScore;
+}
 
-// playGame();
+function getWinner() {
+  if (totalCompScore === 5) {
+    winLose.textContent = "Computer Won the match";
+    winLose.classList.add("bold");
+  }
+  if (totalHumanScore === 5) {
+    winLose.textContent = "Congratulation!! You Won the match";
+    winLose.classList.add("bold");
+  }
+  if (totalCompScore === 5 || totalHumanScore === 5) {
+    endGame();
+  }
+}
+
+function endGame() {
+  isGameOver = true;
+  choices.forEach((choice) => {
+    choice.classList.add("gameOver");
+  });
+}
+
+newGameBtn.addEventListener("click", () => {
+  winLose.classList.remove("bold");
+  winLose.textContent = "";
+  totalCompScore = 0;
+  totalHumanScore = 0;
+  yourChoiceOutput.textContent = "";
+  compChoiceOutput.textContent = "";
+  compScore.textContent = 0;
+  yourScore.textContent = 0;
+  isGameOver = false;
+  choices.forEach((choice) => {
+  choice.classList.remove("gameOver");
+  });
+});

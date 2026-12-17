@@ -1,66 +1,101 @@
 * {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    box-sizing: border-box;
-    color: #2e2e2e;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  box-sizing: border-box;
+  color: #2e2e2e;
 }
 
 #main-div {
-    text-align: center;
-    margin: 40px auto;
+  text-align: center;
+  margin: 10px auto;
 }
 
-h1{
-    padding-bottom: 20px;
+h1 {
+  padding-bottom: 10px;
 }
 
-h1, h3 {
-    color: #0b4ddb;
+h1,
+h3 {
+  color: #0b4ddb;
 }
 
 .selection-div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 100px;
-    margin-top: 40px;
-    margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  margin-top: 20px;
+  margin-bottom: 6px;
 }
 
 .selection-div img {
-    width: 120px;
-    height: auto;
-    border-radius: 50%;
-    border: 6px solid #0b4ddb;
-    cursor: pointer;
+  width: 120px;
+  height: auto;
+  border-radius: 50%;
+  border: 6px solid #0b4ddb;
+  cursor: pointer;
 }
 
-.choice-container{
-    display: flex;
-    justify-content: center;
-    gap: 80px;
+.cursor-none {
+  cursor: none;
 }
 
-#score-board{
-    max-width: 450px;
-    border: 2px solid red;
-    border-radius: 10px;
-    margin: 0 auto;
-    padding: 16px 6px;
+.choice-container {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+#your-choice,
+#comp-choice {
+  font-size: 18px;
+}
+
+#comp-choice-output,
+#your-choice-output {
+  color: green;
+}
+
+#score-board {
+  max-width: 450px;
+  border: 2px solid red;
+  border-radius: 10px;
+  margin: 0 auto;
+  padding: 16px 6px;
 }
 
 #score-output {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 80px;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
 }
 
-#new-game-btn{
-    padding: 10px 30px;
-    background-color: #0747d2;
-    color: #ececec;
+#score-output span {
     font-weight: 700;
-    border-radius: 8px;
-    border: none;
-    box-shadow: #2e2e2e;
+    font-size: 20px;
+}
+
+#win-lose {
+color: green;
+}
+
+.bold {
+  color: red;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.gameOver {
+  pointer-events: none;
+  opacity: 50%;
+}
+
+#new-game-btn {
+  padding: 10px 30px;
+  background-color: #0747d2;
+  color: #f4f4f4;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  box-shadow: #2e2e2e;
+  cursor: pointer;
 }
